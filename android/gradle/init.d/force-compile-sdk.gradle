@@ -1,0 +1,26 @@
+allprojects { project ->
+    project.plugins.withId('com.android.application') {
+        def androidExt = project.extensions.findByName('android')
+        if (androidExt != null) {
+            try {
+                androidExt.compileSdk = 37
+            } catch(Exception e) { /* ignore if not writable */ }
+        }
+    }
+    project.plugins.withId('com.android.library') {
+        def androidExt = project.extensions.findByName('android')
+        if (androidExt != null) {
+            try {
+                androidExt.compileSdk = 37
+            } catch(Exception e) { /* ignore if not writable */ }
+        }
+    }
+}
+
+gradle.projectsLoaded {
+    // Also ensure subprojects created later get the same treatment
+    rootProject.subprojects.each { p ->
+        p.plugins.withId('com.android.application') { }
+        p.plugins.withId('com.android.library') { }
+    }
+}
